@@ -12,5 +12,8 @@ fn main() {
     let e = build_depgraph::list_deps(4, cyc[..], 0);
     assert(!e.ok && e.rc == 2);
     assert(build_depgraph::depgraph_diagnostic(e.rc) == "cyclic_dependency_detected");
+    assert(build_depgraph::depgraph_diagnostic(99) == "unknown_error");
+    let e1 = build_depgraph::list_deps(0, dag[..], 0);
+    assert(!e1.ok && e1.rc == 1);
     print("E2E OK");
 }
