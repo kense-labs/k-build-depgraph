@@ -1,7 +1,7 @@
 namespace build_depgraph;
 
 import std;
-import .internal.core;
+import .internal.build_depgraph_core;
 
 struct DepClosure {
     ok:         bool = false,
@@ -35,5 +35,5 @@ fn list_deps(n: i64, adj: const i64[:], root: i64) -> DepClosure {
             return DepClosure { ok: false, rc: 2, reach_mask: reach, dep_count: 0 };
         }
     }
-    return DepClosure { ok: true, rc: 0, reach_mask: reach, dep_count: core::popcount4(reach) };
+    return DepClosure { ok: true, rc: 0, reach_mask: reach, dep_count: build_depgraph_core::popcount4(reach) };
 }

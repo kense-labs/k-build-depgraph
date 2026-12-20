@@ -1,4 +1,4 @@
-namespace core;
+namespace build_depgraph_core;
 
 import std;
 
