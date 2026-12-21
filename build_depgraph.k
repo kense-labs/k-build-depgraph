@@ -10,7 +10,7 @@ struct DepClosure {
     dep_count:  i64  = 0,
 }
 
-fn depgraph_diagnostic(rc: i64) -> const u8[:] {
+inline fn depgraph_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_graph_bounds"; }
     if rc == 2 { return "cyclic_dependency_detected"; }
@@ -18,7 +18,7 @@ fn depgraph_diagnostic(rc: i64) -> const u8[:] {
 }
 
 // adj[i] is bitmask of direct dependencies of node i
-fn list_deps(n: i64, adj: const i64[:], root: i64) -> DepClosure {
+inline fn list_deps(n: i64, adj: const i64[:], root: i64) -> DepClosure {
     if n <= 0 || n > 8 || adj.len < n || root < 0 || root >= n {
         return DepClosure { ok: false, rc: 1, .. };
     }
